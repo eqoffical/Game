@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://cwxuvyb3mfbmk" path="res://scripts/entities/player.gd" id="1_ucweq"]
 [ext_resource type="Texture2D" uid="uid://dpswddnr80w5x" path="res://assets/textures/hp-bar/under.png" id="2_5u6hq"]
 [ext_resource type="Script" uid="uid://dpmuru5vfigex" path="res://scripts/entities/HealthComponent.gd" id="2_08t41"]
-[ext_resource type="Texture2D" uid="uid://cesy4cq2ohvk1" path="res://assets/freedoom-0.13.0/graphics/AQF025.png" id="2_ss7kx"]
+[ext_resource type="Texture2D" uid="uid://cesy4cq2ohvk1" path="res://trenchbroom/textures/AQF025.png" id="2_ss7kx"]
 [ext_resource type="Texture2D" uid="uid://b25p85ki57yr8" path="res://assets/textures/hp-bar/frame.png" id="3_d4qa6"]
-[ext_resource type="Texture2D" uid="uid://dlis04mjm4yyr" path="res://assets/freedoom-0.13.0/graphics/AQBRIK02.png" id="3_dnykm"]
+[ext_resource type="Texture2D" uid="uid://dlis04mjm4yyr" path="res://trenchbroom/textures/AQBRIK02.png" id="3_dnykm"]
 [ext_resource type="Texture2D" uid="uid://dt6tojk466qir" path="res://assets/textures/hp-bar/progress.png" id="4_ss7kx"]
 [ext_resource type="PackedScene" uid="uid://b4n2y5dlb0ia2" path="res://scenes/levels/PauseMenu.tscn" id="7_dnykm"]
 

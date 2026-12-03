@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/entities/item_key.gd" id="1_itkey"]
+[ext_resource type="Texture2D" uid="uid://ck14l3s8uv8mi" path="res://assets/freedoom-0.13.0/graphics/RKEYA0.png" id="2_rkey"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_itkey"]
+radius = 0.4
+
+[node name="ItemKey" type="Area3D"]
+script = ExtResource("1_itkey")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.328125, 0)
+texture = ExtResource("2_rkey")
+pixel_size = 0.03125
+billboard = 1
+texture_filter = 0
+alpha_cut = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.328125, 0)
+shape = SubResource("SphereShape3D_itkey")

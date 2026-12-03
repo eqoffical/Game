@@ -13,6 +13,9 @@ const GRAVITY := 10.0
 
 const SOUND_HURT := preload("res://assets/freedoom-0.13.0/sounds/DSSKLDTH.wav")
 const SOUND_SHOOT := preload("res://assets/freedoom-0.13.0/sounds/DSPISTOL.wav")
+const SOUND_KEY := preload("res://assets/freedoom-0.13.0/sounds/DSITEMUP.wav")
+
+var keys: int = Keys.Card.NONE	# bitmask of keycards picked up, read by door.gd
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var health_bar: TextureProgressBar = %HealthBar
@@ -97,6 +100,12 @@ func shoot_bullet():
 	Sfx.play_flat(self, SOUND_SHOOT)
 
 	%Timer.start()
+
+func give_key(key: int) -> void:
+	if Keys.has_all(keys, key):
+		return
+	keys |= key
+	Sfx.play_flat(self, SOUND_KEY)
 
 func _on_health_changed(current_hp: float, max_hp: float) -> void:
 	if health_bar:

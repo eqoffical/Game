@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://do5amflay7r0j"]
+
+[ext_resource type="Texture2D" uid="uid://svud0trp5g2" path="res://trenchbroom/textures/DOOR15_2.png" id="1_ny3te"]
+
+[resource]
+albedo_texture = ExtResource("1_ny3te")
+metallic_specular = 0.0
+texture_filter = 2

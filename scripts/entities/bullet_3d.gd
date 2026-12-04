@@ -10,6 +10,7 @@ var shooter: Node = null
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
+	$AnimatedSprite3D.play()
 
 func _physics_process(delta: float) -> void:
 	var step := SPEED * delta

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://buoo7kq2shslv"]
 
 [ext_resource type="PackedScene" uid="uid://cmt1pdnkxvf1c" path="res://scenes/entities/player.tscn" id="1_rtt8a"]
+[ext_resource type="AudioStream" path="res://assets/music/tense_ambience.ogg" id="100_music"]
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="2_ty4qt"]
 [ext_resource type="Resource" uid="uid://dibuq1dbjrlb7" path="res://trenchbroom/Grind_settings.tres" id="3_uaddn"]
 [ext_resource type="Material" uid="uid://ck0jj3q1na7c7" path="res://trenchbroom/textures/FLAT5_1.tres" id="4_ty4qt"]
@@ -1138,3 +1139,8 @@ shape = SubResource("ConvexPolygonShape3D_7g7kr")
 
 [node name="Tarbaby" parent="." unique_id=293273169 instance=ExtResource("39_rrroh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1, -13)
+
+[node name="Ambience" type="AudioStreamPlayer" parent="." unique_id=710034512]
+stream = ExtResource("100_music")
+autoplay = true
+bus = &"Music"

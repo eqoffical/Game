@@ -185,7 +185,7 @@ func _on_damaged(_amount: float) -> void:
 
 func _on_died() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	get_tree().reload_current_scene()
+	get_tree().reload_current_scene.call_deferred()
 
 # Maps value onto the part of the bar between the frame's borders, so anything
 # above zero shows at least a sliver. Works at any size, the art stretches evenly.

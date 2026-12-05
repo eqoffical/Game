@@ -223,8 +223,6 @@ func _jump_touch(other: Object) -> void:
 	if hc:
 		if velocity.length() > DAMAGE_SPEED:
 			hc.take_damage(DAMAGE_MIN + DAMAGE_RANDOM * randf())
-			if not is_inside_tree():	# the hit killed the player and the scene is reloading
-				return
 			Sfx.play_at(self, SOUND_HIT)
 	else:
 		Sfx.play_at(self, SOUND_LAND)

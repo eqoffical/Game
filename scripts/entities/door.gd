@@ -23,6 +23,7 @@ enum State { CLOSED, OPENING, OPEN, CLOSING }
 
 var targetname := ""
 var required_key: int = Keys.Card.NONE
+var touch_open := true		# false: only a func_button (via targetname) opens it
 var speed := 100.0 * U
 var wait := 3.0			# negative means it stays open
 var state := State.CLOSED
@@ -44,6 +45,7 @@ func _ready() -> void:
 
 	targetname = str(func_godot_properties.get("targetname", ""))
 	required_key = int(func_godot_properties.get("key", Keys.Card.NONE))
+	touch_open = int(func_godot_properties.get("touch", 1)) != 0
 	speed = maxf(float(func_godot_properties.get("speed", 100.0)), 1.0) * U
 	wait = float(func_godot_properties.get("wait", 3.0))
 
@@ -83,7 +85,7 @@ func try_open(opener: Node) -> void:
 			var missing := Keys.missing(held, required_key)
 			Sfx.play_at(self, SOUND_LOCKED)
 			if opener.has_method("show_message"):
-				opener.show_message("You need the %s to open this door" % Keys.describe(missing))
+				opener.show_message(Keys.required_message(missing))
 			locked.emit(missing)
 			return
 
@@ -183,7 +185,12 @@ func _on_touch_entered(body: Node3D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_occupants += 1
-	try_open(body)
+	if touch_open:
+		try_open(body)
+	elif state == State.CLOSED:	# Doom's "remote" door: say so instead of staying silent
+		Sfx.play_at(self, SOUND_LOCKED)
+		if body.has_method("show_message"):
+			body.show_message("This door opens elsewhere")
 
 
 func _on_touch_exited(body: Node3D) -> void:

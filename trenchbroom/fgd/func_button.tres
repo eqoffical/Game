@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_solid"]
+[ext_resource type="Script" path="res://scripts/entities/button.gd" id="2_button"]
+
+[resource]
+script = ExtResource("1_solid")
+origin_type = 4
+collision_shape_type = 1
+classname = "func_button"
+description = "Button pressed by walking into it. Slides along 'angle' by its depth less 'lip', then opens doors named by 'target' and/or ends the level. Builds an AnimatableBody3D."
+meta_properties = Dictionary[String, Variant]({
+"color": Color(1, 0.6, 0.2, 1)
+})
+class_properties = Dictionary[String, Variant]({
+"angle": 0,
+"exit": {
+"No": 0,
+"Yes": 1
+},
+"key": {
+"None": 0,
+"Red": 1,
+"Blue": 2,
+"Yellow": 4
+},
+"lip": 4.0,
+"speed": 40.0,
+"target": "",
+"wait": 1.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"angle": "Direction it slides when pressed, in degrees. -1 is up, -2 is down. Point it into the wall.",
+"exit": ["Pressing it ends the level (the way out).", 0],
+"key": ["Keycard the player must be carrying to press it.", 0],
+"lip": "Map units of the button left showing when pressed.",
+"speed": "Travel speed in map units per second.",
+"target": "Name of the func_door(s) this button opens: put the same name in the door's 'targetname'.",
+"wait": "Seconds before it pops back out. Negative stays pressed."
+})
+node_class = "AnimatableBody3D"
+script_class = ExtResource("2_button")

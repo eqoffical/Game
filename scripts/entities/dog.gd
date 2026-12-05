@@ -427,5 +427,4 @@ func _on_damaged(_amount: float) -> void:
 
 func _on_died() -> void:
 	Sfx.play_at(self, SOUND_DEATH)
-	get_tree().call_group("player", "on_enemy_killed")
 	queue_free()

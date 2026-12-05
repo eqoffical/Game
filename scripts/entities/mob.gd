@@ -226,7 +226,6 @@ func _on_damaged(_amount: float) -> void:
 	Sfx.play_at(self, SOUND_PAIN)
 
 func _on_died() -> void:
-	get_tree().call_group("player", "on_enemy_killed")
 	queue_free()
 
 func can_see_player() -> bool:

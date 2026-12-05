@@ -369,5 +369,4 @@ func _on_damaged(_amount: float) -> void:
 
 
 func _on_died() -> void:
-	get_tree().call_group("player", "on_enemy_killed")
 	queue_free()

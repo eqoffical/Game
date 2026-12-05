@@ -44,3 +44,11 @@ static func describe(mask: int) -> String:
 	if names.size() == 1:
 		return names[0] + " key"
 	return " and ".join(names) + " keys"
+
+
+# "A red key is required" / "Red and blue keys are required"
+static func required_message(mask: int) -> String:
+	var what := describe(mask)
+	if what.ends_with("keys"):
+		return what.left(1).to_upper() + what.substr(1) + " are required"
+	return "A %s is required" % what

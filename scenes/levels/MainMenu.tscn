@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d3rhbf8r2lag1" path="res://assets/textures/Menu/button.png" id="1_r1di0"]
 [ext_resource type="Texture2D" uid="uid://v4jhn30s358m" path="res://assets/freedoom-0.13.0/graphics/M_NEWG.png" id="2_bdi62"]
 [ext_resource type="Texture2D" uid="uid://b5c7ledbt2m35" path="res://assets/textures/Menu/bg.webp" id="2_vnkkj"]
+[ext_resource type="Texture2D" uid="uid://h1goa544e6ku" path="res://assets/textures/Menu/Logo.png" id="3_81rgk"]
 [ext_resource type="Texture2D" uid="uid://njn41wsv3n34" path="res://assets/freedoom-0.13.0/graphics/M_QUITG.png" id="3_vnkkj"]
 [ext_resource type="Texture2D" uid="uid://mecfdlrjs61v" path="res://assets/textures/Menu/button_pressed.png" id="4_7m22u"]
 [ext_resource type="Texture2D" uid="uid://w5wrmt4r5gcy" path="res://assets/textures/Menu/button_selected.png" id="6_tnxxl"]
@@ -33,13 +34,22 @@ grow_vertical = 2
 texture = ExtResource("2_vnkkj")
 expand_mode = 1
 
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2125738336]
+layout_mode = 0
+offset_left = -42.0
+offset_top = -78.0
+offset_right = 1878.0
+offset_bottom = 1002.0
+scale = Vector2(1.4263911, 1.4263911)
+texture = ExtResource("3_81rgk")
+
 [node name="StartButton" type="TextureButton" parent="." unique_id=55587941]
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 0
-offset_left = 328.0
-offset_top = 195.0
-offset_right = 828.0
-offset_bottom = 295.0
+offset_left = 359.0
+offset_top = 265.0
+offset_right = 859.0
+offset_bottom = 365.0
 texture_normal = ExtResource("1_r1di0")
 texture_pressed = ExtResource("4_7m22u")
 texture_hover = ExtResource("6_tnxxl")
@@ -63,10 +73,10 @@ texture = ExtResource("2_bdi62")
 [node name="ExitButton" type="TextureButton" parent="." unique_id=699617784]
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 0
-offset_left = 326.0
-offset_top = 335.0
-offset_right = 826.0
-offset_bottom = 435.0
+offset_left = 357.0
+offset_top = 405.0
+offset_right = 857.0
+offset_bottom = 505.0
 texture_normal = ExtResource("1_r1di0")
 texture_pressed = ExtResource("4_7m22u")
 texture_hover = ExtResource("6_tnxxl")

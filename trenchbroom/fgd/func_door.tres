@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_solid"]
+[ext_resource type="Script" path="res://scripts/entities/door.gd" id="2_door"]
+
+[resource]
+script = ExtResource("1_solid")
+origin_type = 4
+collision_shape_type = 1
+classname = "func_door"
+description = "Door that slides straight up by its own height less 'lip', waits, then closes. Opens on touch. Builds an AnimatableBody3D."
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.4, 0.75, 1, 1)
+})
+class_properties = Dictionary[String, Variant]({
+"key": {
+"None": 0,
+"Red": 1,
+"Blue": 2,
+"Yellow": 4
+},
+"lip": 8.0,
+"speed": 100.0,
+"targetname": "",
+"wait": 3.0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"key": ["Keycard the player must be carrying to open this door.", 0],
+"lip": "Map units of the door left showing when fully open.",
+"speed": "Travel speed in map units per second.",
+"targetname": "Name other entities use to target this door. Also names the generated node.",
+"wait": "Seconds to stay open before closing. Negative stays open forever."
+})
+node_class = "AnimatableBody3D"
+name_property = "targetname"
+script_class = ExtResource("2_door")

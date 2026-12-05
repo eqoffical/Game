@@ -939,3 +939,39 @@
 ( 256 72 40 ) ( 256 72 41 ) ( 256 73 40 ) DOOR15_2 [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
 }
 }
+// entity 5
+{
+"classname" "info_player_start"
+"origin" "-508 41 32"
+"angle" "0"
+}
+// entity 6
+{
+"classname" "monster_mob"
+"origin" "-30 -150 32"
+"angle" "90"
+}
+// entity 7
+{
+"classname" "monster_tarbaby"
+"origin" "-92 -759 64"
+"angle" "0"
+}
+// entity 8
+{
+"classname" "monster_dog"
+"origin" "100 -23 34"
+"angle" "0"
+}
+// entity 9
+{
+"classname" "monster_dog"
+"origin" "140 -87 34"
+"angle" "180"
+}
+// entity 10
+{
+"classname" "monster_dog"
+"origin" "196 -39 34"
+"angle" "0"
+}

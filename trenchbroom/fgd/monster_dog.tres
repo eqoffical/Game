@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://bbcxmu3yvfbsj"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_evshb"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="1_point"]
+[ext_resource type="PackedScene" path="res://scenes/entities/dog.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_point")
+target_map_editor = 1
+models_sub_folder = "models"
+rotation_offset = Vector3(0, 180, 0)
+scene_file = ExtResource("2_scene")
+classname = "monster_dog"
+description = "Quake Rottweiler: fast chaser, bites up close, leaps from short range. Origin sits on the floor."
+class_properties = Dictionary[String, Variant]({
+"angle": 0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"angle": "Facing direction in degrees."
+})
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.6, 0.1, 0.1, 1),
+"model": "{\"path\": \"models/monster_dog.glb\", \"scale\": 32.0 }",
+"size": AABB(-19, -19, 0, 19, 19, 20)
+})

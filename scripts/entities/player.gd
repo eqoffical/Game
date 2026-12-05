@@ -15,19 +15,44 @@ const SOUND_HURT := preload("res://assets/freedoom-0.13.0/sounds/DSSKLDTH.wav")
 const SOUND_SHOOT := preload("res://assets/freedoom-0.13.0/sounds/DSPISTOL.wav")
 const SOUND_KEY := preload("res://assets/freedoom-0.13.0/sounds/DSITEMUP.wav")
 
+const SOUND_CLEARED := preload("res://assets/freedoom-0.13.0/sounds/DSGETPOW.wav")
+
 var keys: int = Keys.Card.NONE	# bitmask of keycards picked up, read by door.gd
+var kills := 0
+var total_enemies := 0
+var _start_msec := 0
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var health_bar: TextureProgressBar = %HealthBar
 
-func _ready():
+var hud: Hud
+
+# Groups are joined here, not in _ready, so monsters placed anywhere in the
+# scene find the player in their own _ready / @onready.
+func _enter_tree() -> void:
 	add_to_group("player")
+
+func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	hud = Hud.new()
+	add_child(hud)
+	_move_to_start()
 	if health_component:
 		health_component.health_changed.connect(_on_health_changed)
 		health_component.damaged.connect(_on_damaged)
 		health_component.died.connect(_on_died)
 		_on_health_changed(health_component.current_hp, health_component.max_hp)
+	# Every node in the scene has entered the tree by now, so the count is complete.
+	total_enemies = get_tree().get_nodes_in_group("enemy").size()
+	_start_msec = Time.get_ticks_msec()
+
+# info_player_start from the map, if Vitaliy placed one; otherwise stay where the scene put us.
+func _move_to_start() -> void:
+	var start := get_tree().get_first_node_in_group("player_start") as Node3D
+	if start == null:
+		return
+	global_position = start.global_position
+	rotation.y = start.global_rotation.y
 
 func _process(delta: float) -> void:
 	%ViewmodelCamera.global_transform = $PlayerCamera.global_transform	# Copying viewmodel to player camera
@@ -106,6 +131,18 @@ func give_key(key: int) -> void:
 		return
 	keys |= key
 	Sfx.play_flat(self, SOUND_KEY)
+	show_message("Picked up the %s" % Keys.describe(key))
+
+func show_message(text: String) -> void:
+	if hud:
+		hud.show_message(text)
+
+# Called by monsters through the "player" group as they die.
+func on_enemy_killed() -> void:
+	kills += 1
+	if total_enemies > 0 and kills >= total_enemies:
+		Sfx.play_flat(self, SOUND_CLEARED)
+		hud.show_end_screen((Time.get_ticks_msec() - _start_msec) / 1000.0, kills)
 
 func _on_health_changed(current_hp: float, max_hp: float) -> void:
 	if health_bar:

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="1_point"]
+[ext_resource type="PackedScene" path="res://scenes/entities/info_player_start.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_point")
+classname = "info_player_start"
+description = "Player spawn point. Origin sits on the floor."
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.2, 1, 0.2, 1),
+"size": AABB(-16, -16, 0, 16, 16, 64)
+})
+class_properties = Dictionary[String, Variant]({
+"angle": 0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"angle": "Facing direction in degrees."
+})
+scene_file = ExtResource("2_scene")

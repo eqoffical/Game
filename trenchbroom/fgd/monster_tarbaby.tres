@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://cj0aokklik37s"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_lm6uy"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="1_point"]
+[ext_resource type="PackedScene" uid="uid://cxddbko22s1pe" path="res://scenes/entities/tarbaby.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_point")
+target_map_editor = 1
+models_sub_folder = "models"
+scene_file = ExtResource("2_scene")
+classname = "monster_tarbaby"
+description = "Spawn: bouncing blob, hurts on impact. Origin is its centre."
+class_properties = Dictionary[String, Variant]({
+"angle": 0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"angle": "Facing direction in degrees."
+})
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.2, 0.4, 1, 1),
+"model": "{\"path\": \"models/monster_tarbaby.glb\", \"scale\": 32.0 }",
+"size": AABB(-29, -29, -29, 29, 29, 29)
+})

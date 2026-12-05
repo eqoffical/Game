@@ -1,13 +1,17 @@
-[gd_resource type="Resource" script_class="FuncGodotFGDFile" load_steps=5 format=3 uid="uid://bu442lrd21ymw"]
+[gd_resource type="Resource" script_class="FuncGodotFGDFile" load_steps=9 format=3 uid="uid://bu442lrd21ymw"]
 
 [ext_resource type="Resource" uid="uid://crgpdahjaj" path="res://addons/func_godot/fgd/func_godot_fgd.tres" id="1_2u1is"]
 [ext_resource type="Script" uid="uid://drlmgulwbjwqu" path="res://addons/func_godot/src/fgd/func_godot_fgd_file.gd" id="1_wtdlh"]
 [ext_resource type="Resource" path="res://trenchbroom/fgd/func_door.tres" id="2_door"]
 [ext_resource type="Resource" path="res://trenchbroom/fgd/item_key.tres" id="3_itkey"]
+[ext_resource type="Resource" path="res://trenchbroom/fgd/info_player_start.tres" id="4_start"]
+[ext_resource type="Resource" path="res://trenchbroom/fgd/monster_mob.tres" id="5_mob"]
+[ext_resource type="Resource" path="res://trenchbroom/fgd/monster_tarbaby.tres" id="6_tarbaby"]
+[ext_resource type="Resource" path="res://trenchbroom/fgd/monster_dog.tres" id="7_dog"]
 
 [resource]
 script = ExtResource("1_wtdlh")
 fgd_name = "Grind"
 base_fgd_files = Array[Resource]([ExtResource("1_2u1is")])
-entity_definitions = Array[Resource]([ExtResource("2_door"), ExtResource("3_itkey")])
+entity_definitions = Array[Resource]([ExtResource("2_door"), ExtResource("3_itkey"), ExtResource("4_start"), ExtResource("5_mob"), ExtResource("6_tarbaby"), ExtResource("7_dog")])
 metadata/_custom_type_script = "uid://drlmgulwbjwqu"

@@ -49,6 +49,10 @@ var grunt_timer := randf_range(GRUNT_MIN, GRUNT_MAX)
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
 @onready var health_component: HealthComponent = $HealthComponent
 
+# In _enter_tree so the player's _ready counts us wherever we sit in the scene.
+func _enter_tree() -> void:
+	add_to_group("enemy")
+
 func _ready() -> void:
 	lock_rotation = true	# stop it tipping over when it bumps into things
 	if health_component:
@@ -82,6 +86,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if can_see_player():
+		if memory <= 0.0:	# first sighting, or found again after losing track completely
+			Sfx.play_at(self, SOUND_GRUNT)
+			grunt_timer = randf_range(GRUNT_MIN, GRUNT_MAX)	# don't grunt over the shout
 		memory = MEMORY_TIME
 		has_seen_player = true
 		wander_legs = -1	# fresh batch next time it loses track
@@ -111,7 +118,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		linear_velocity.x = _move_dir.x * SPEED
 		linear_velocity.z = _move_dir.z * SPEED
-		$MeshInstance3D.rotation.y = atan2(-_move_dir.x, -_move_dir.z)
+		$MeshInstance3D.global_rotation.y = atan2(-_move_dir.x, -_move_dir.z)
 
 	if distance <= ATTACK_RANGE and attack_timer <= 0.0:
 		_begin_attack()
@@ -154,7 +161,7 @@ func _wander(delta: float) -> void:
 			return
 		linear_velocity.x = _move_dir.x * WANDER_SPEED
 		linear_velocity.z = _move_dir.z * WANDER_SPEED
-		$MeshInstance3D.rotation.y = atan2(-_move_dir.x, -_move_dir.z)
+		$MeshInstance3D.global_rotation.y = atan2(-_move_dir.x, -_move_dir.z)
 		wander_distance -= WANDER_SPEED * delta
 		if wander_distance <= 0.0:
 			_stop()
@@ -219,6 +226,7 @@ func _on_damaged(_amount: float) -> void:
 	Sfx.play_at(self, SOUND_PAIN)
 
 func _on_died() -> void:
+	get_tree().call_group("player", "on_enemy_killed")
 	queue_free()
 
 func can_see_player() -> bool:

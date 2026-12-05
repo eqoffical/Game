@@ -80,6 +80,11 @@ var _hull_max := Vector3.ZERO
 @onready var health_component: HealthComponent = $HealthComponent
 
 
+# In _enter_tree so the player's _ready counts us wherever we sit in the scene.
+func _enter_tree() -> void:
+	add_to_group("enemy")
+
+
 func _ready() -> void:
 	add_to_group("tarbaby")
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
@@ -189,12 +194,12 @@ func _ground_y(local_point: Vector3) -> float:
 
 # PF_changeyaw (degrees, Godot yaw: 0 = facing -Z)
 func _change_yaw() -> void:
-	var move := clampf(wrapf(ideal_yaw - rotation_degrees.y, -180.0, 180.0), -YAW_SPEED, YAW_SPEED)
-	rotation_degrees.y = wrapf(rotation_degrees.y + move, -180.0, 180.0)
+	var move := clampf(wrapf(ideal_yaw - global_rotation_degrees.y, -180.0, 180.0), -YAW_SPEED, YAW_SPEED)
+	global_rotation_degrees.y = wrapf(global_rotation_degrees.y + move, -180.0, 180.0)
 
 
 func _facing_ideal() -> bool:
-	return absf(wrapf(rotation_degrees.y - ideal_yaw, -180.0, 180.0)) <= 45.0
+	return absf(wrapf(global_rotation_degrees.y - ideal_yaw, -180.0, 180.0)) <= 45.0
 
 
 func _yaw_to(target: Vector3) -> float:
@@ -364,4 +369,5 @@ func _on_damaged(_amount: float) -> void:
 
 
 func _on_died() -> void:
+	get_tree().call_group("player", "on_enemy_killed")
 	queue_free()

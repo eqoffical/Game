@@ -80,8 +80,11 @@ func try_open(opener: Node) -> void:
 	if required_key != Keys.Card.NONE:
 		var held: int = opener.keys if "keys" in opener else 0
 		if not Keys.has_all(held, required_key):
+			var missing := Keys.missing(held, required_key)
 			Sfx.play_at(self, SOUND_LOCKED)
-			locked.emit(Keys.missing(held, required_key))
+			if opener.has_method("show_message"):
+				opener.show_message("You need the %s to open this door" % Keys.describe(missing))
+			locked.emit(missing)
 			return
 
 	open()

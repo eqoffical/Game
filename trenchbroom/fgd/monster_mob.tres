@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDModelPointClass" format=3 uid="uid://c1cj42uuhhfak"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_3eix7"]
+[ext_resource type="Script" uid="uid://ldfqjtq0br35" path="res://addons/func_godot/src/fgd/func_godot_fgd_model_point_class.gd" id="1_point"]
+[ext_resource type="PackedScene" uid="uid://75iex1wh03co" path="res://scenes/entities/mob.tscn" id="2_scene"]
+
+[resource]
+script = ExtResource("1_point")
+target_map_editor = 1
+models_sub_folder = "models"
+scene_file = ExtResource("2_scene")
+classname = "monster_mob"
+description = "Melee grunt: chases, winds up, swings. Origin sits on the floor."
+class_properties = Dictionary[String, Variant]({
+"angle": 0
+})
+class_property_descriptions = Dictionary[String, Variant]({
+"angle": "Facing direction in degrees."
+})
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.9, 0.2, 0.2, 1),
+"model": "{\"path\": \"models/monster_mob.glb\", \"scale\": 32.0 }",
+"size": AABB(-16, -16, 0, 16, 16, 64)
+})

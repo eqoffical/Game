@@ -30,7 +30,7 @@ const SOUND_PAIN := [
 	preload("res://assets/freedoom-0.13.0/sounds/DSPEPAIN.wav"),
 	preload("res://assets/freedoom-0.13.0/sounds/DSDMPAIN.wav"),
 ]
-const SOUND_WINDUP := preload("res://assets/freedoom-0.13.0/sounds/DSSGTATK.wav")
+const SOUND_WINDUP := preload("res://assets/freedoom-0.13.0/sounds/DSSKESWG.wav")
 const SOUND_ATTACK := preload("res://assets/freedoom-0.13.0/sounds/DSCLAW.wav")
 
 var memory := 0.0

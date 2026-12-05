@@ -284,6 +284,8 @@ func _jump_touch(other: Object) -> void:
 			var hc := (other as Node).get_node_or_null("HealthComponent") as HealthComponent
 			if hc:
 				hc.take_damage(LEAP_DAMAGE_MIN + LEAP_DAMAGE_RANDOM * randf())
+				if not is_inside_tree():	# the leap killed the player and the scene is reloading
+					return
 				Sfx.play_at(self, SOUND_BITE)
 
 	if not _check_bottom():

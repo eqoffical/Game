@@ -18,9 +18,12 @@ static func get_volume() -> float:
 
 # Positional sound. Pass an Array to pick one at random.
 static func play_at(from: Node3D, sound: Variant, volume := 1.0) -> void:
+	var parent := _parent_for(from)
+	if parent == null:
+		return
 	var p := AudioStreamPlayer3D.new()
 	_setup(p, sound, volume)
-	from.get_tree().current_scene.add_child(p)
+	parent.add_child(p)
 	p.global_position = from.global_position
 	p.finished.connect(p.queue_free)
 	p.play()
@@ -28,9 +31,12 @@ static func play_at(from: Node3D, sound: Variant, volume := 1.0) -> void:
 
 # Non-positional sound (own gun, own pain).
 static func play_flat(from: Node, sound: Variant, volume := 1.0) -> void:
+	var parent := _parent_for(from)
+	if parent == null:
+		return
 	var p := AudioStreamPlayer.new()
 	_setup(p, sound, volume)
-	from.get_tree().current_scene.add_child(p)
+	parent.add_child(p)
 	p.finished.connect(p.queue_free)
 	p.play()
 
@@ -40,6 +46,17 @@ static func _setup(p, sound: Variant, volume: float) -> void:	# p: AudioStreamPl
 	p.volume_db = linear_to_db(volume)
 	p.pitch_scale = randf_range(1.0 - PITCH_JITTER, 1.0 + PITCH_JITTER)
 	p.bus = BUS if AudioServer.get_bus_index(BUS) != -1 else &"Master"
+
+
+# Where to put the player node. Null when `from` already left the tree,
+# e.g. the scene is being reloaded after the player died this frame.
+static func _parent_for(from: Node) -> Node:
+	if from == null or not from.is_inside_tree():
+		return null
+	var tree := from.get_tree()
+	if tree.current_scene:
+		return tree.current_scene
+	return tree.root
 
 
 static func _bus_index() -> int:

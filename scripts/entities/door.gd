@@ -7,7 +7,7 @@ const U := 1.0 / 32.0	# map units -> meters, matches inverse_scale_factor in Gri
 
 const SOUND_OPEN := preload("res://assets/freedoom-0.13.0/sounds/DSDOROPN.wav")
 const SOUND_CLOSE := preload("res://assets/freedoom-0.13.0/sounds/DSDORCLS.wav")
-const SOUND_LOCKED := preload("res://assets/freedoom-0.13.0/sounds/DSOOF.wav")
+const SOUND_LOCKED := preload("res://assets/freedoom-0.13.0/sounds/DSTINK.wav")
 
 const TOUCH_MARGIN := 24.0 * U	# Quake uses 60, which opens the door too early
 const MIN_MOVE_TIME := 0.05		# a 0 s tween never reports finished

@@ -14,7 +14,7 @@ const GRAVITY := 10.0
 const SOUND_HURT := preload("res://assets/freedoom-0.13.0/sounds/DSSKLDTH.wav")
 const SOUND_SHOOT := preload("res://assets/freedoom-0.13.0/sounds/DSPISTOL.wav")
 const SOUND_KEY := preload("res://assets/freedoom-0.13.0/sounds/DSITEMUP.wav")
-const SOUND_EMPTY := preload("res://assets/freedoom-0.13.0/sounds/DSSWTCHN.wav")	# dry click
+const SOUND_EMPTY := preload("res://assets/freedoom-0.13.0/sounds/DSTINK.wav")	# "Not enough ammo" warning
 # The bar frame (frame.png) is 253 px wide with an opaque 5 px border, which hides the
 # first and last 2% of the fill: the last bullet or the last couple of HP looked like 0.
 const BAR_BORDER := 5.0 / 253.0
@@ -28,7 +28,6 @@ const START_AMMO := 20
 var keys: int = Keys.Card.NONE	# bitmask of keycards picked up, read by door.gd
 var ammo := START_AMMO
 var _finished := false
-var _hammer_cocked := false	# set by the last round, spent by the next trigger pull
 var _trigger_was_down := false
 
 @onready var health_component: HealthComponent = $HealthComponent
@@ -90,16 +89,15 @@ func _physics_process(delta: float) -> void:
 	velocity.y -= GRAVITY * delta
 	move_and_slide()
 	
-	# Edge tracked by hand: a pull is the trigger going down, never the press that fired the last round.
+	# Edge tracked by hand: a pull is the trigger going down, so holding it through
+	# the last round doesn't start the warning; every new click while empty does.
 	var trigger := Input.is_action_pressed("attack1")
 	var pulled := trigger and not _trigger_was_down
 	_trigger_was_down = trigger
 	if ammo > 0:
 		if trigger and %Timer.is_stopped():
 			shoot_bullet()
-	elif _hammer_cocked and pulled:
-		# The last round cocked it, the player pulls the trigger: one click, then nothing to fire.
-		_hammer_cocked = false
+	elif pulled:
 		Sfx.play_flat(self, SOUND_EMPTY)
 		show_message("Not enough ammo")
 
@@ -143,9 +141,6 @@ func shoot_bullet():
 	Sfx.play_flat(self, SOUND_SHOOT)
 	ammo -= 1
 	_update_ammo_bar()
-	if ammo == 0:
-		_hammer_cocked = true
-
 	%Timer.start()
 
 # Returns false when already full, so the pickup stays on the floor.

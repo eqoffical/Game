@@ -84,6 +84,7 @@ var _hull_max := Vector3.ZERO
 
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var model: QuakeModel = $Model
 
 
 # In _enter_tree so the player's _ready counts us wherever we sit in the scene.
@@ -221,6 +222,7 @@ func _forward() -> Vector3:
 func _enter_state(s: State) -> void:
 	think_timer = THINK_TIME
 	_step_speed = 0.0
+	_show_state_frame(s)
 	match s:
 		State.STAND:
 			next_state = State.STAND
@@ -263,6 +265,18 @@ func _enter_state(s: State) -> void:
 
 		State.LEAP9:	# hangs here until Dog_JumpTouch lands it
 			next_state = State.LEAP9
+
+
+# The $frame half of "[ $frame, next ]": dog.qc's frame names are the model's animations.
+func _show_state_frame(s: State) -> void:
+	if s >= State.LEAP1:
+		model.show_frame(&"leap", s - State.LEAP1)
+	elif s >= State.ATTACK1:
+		model.show_frame(&"attack", s - State.ATTACK1)
+	elif s >= State.RUN1:
+		model.show_frame(&"run", s - State.RUN1)
+	else:
+		model.play(&"stand")	# one think state, so the 9 stand frames just loop
 
 
 # dog_bite: rechecks range, so backing off during the windup is a clean dodge

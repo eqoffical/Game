@@ -78,6 +78,7 @@ var _hull_max := Vector3.ZERO
 
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var model: QuakeModel = $Model
 
 
 # In _enter_tree so the player's _ready counts us wherever we sit in the scene.
@@ -244,6 +245,7 @@ func _jump_touch(other: Object) -> void:
 # then the code runs and may override them.
 func _enter_state(s: State) -> void:
 	think_timer = THINK_TIME
+	_show_state_frame(s)
 	match s:
 		State.RUN:
 			next_state = State.RUN
@@ -273,6 +275,16 @@ func _enter_state(s: State) -> void:
 			cnt += 1
 			if cnt == HOPS_BEFORE_RELAUNCH:	# "spawn hop": still airborne, launch again
 				_enter_state(State.JUMP5)
+
+
+# The $frame half of "[ $frame, next ]": tarbaby.qc's frame names are the model's animations.
+func _show_state_frame(s: State) -> void:
+	if s >= State.FLY1:
+		model.show_frame(&"fly", s - State.FLY1)
+	elif s >= State.JUMP1:
+		model.show_frame(&"jump", s - State.JUMP1)
+	else:
+		model.play(&"run")	# one think state standing in for the 25 run frames
 
 
 # ======================================================================

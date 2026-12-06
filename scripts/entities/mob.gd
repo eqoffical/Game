@@ -48,6 +48,7 @@ var grunt_timer := randf_range(GRUNT_MIN, GRUNT_MAX)
 
 @onready var player: Node3D = get_tree().get_first_node_in_group("player")
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var model: QuakeModel = $Model
 
 # In _enter_tree so the player's _ready counts us wherever we sit in the scene.
 func _enter_tree() -> void:
@@ -65,6 +66,7 @@ func _physics_process(delta: float) -> void:
 		pain_timer -= delta
 		if pain_timer <= 0.0:
 			freeze = false
+			model.speed_scale = 1.0
 			linear_velocity = _saved_velocity
 		return
 
@@ -118,7 +120,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		linear_velocity.x = _move_dir.x * SPEED
 		linear_velocity.z = _move_dir.z * SPEED
-		$MeshInstance3D.global_rotation.y = atan2(-_move_dir.x, -_move_dir.z)
+		model.global_rotation.y = atan2(-_move_dir.x, -_move_dir.z)
+		_anim(&"run")
 
 	if distance <= ATTACK_RANGE and attack_timer <= 0.0:
 		_begin_attack()
@@ -126,6 +129,13 @@ func _physics_process(delta: float) -> void:
 func _stop() -> void:
 	linear_velocity.x = 0.0
 	linear_velocity.z = 0.0
+	if windup_timer <= 0.0:	# the swing animation owns the model during the windup
+		_anim(&"stand")
+
+# Zombie model animations: stand / walk / run / atta (the overhead throw).
+func _anim(anim_name: StringName, speed := 1.0, restart := false) -> void:
+	model.speed_scale = speed
+	model.play(anim_name, restart)
 
 # SV_NewChaseDir: straight on first, then widening turns to either side. The coin
 # flip picks which side is tried first, so it doesn't always peel the same way.
@@ -161,7 +171,8 @@ func _wander(delta: float) -> void:
 			return
 		linear_velocity.x = _move_dir.x * WANDER_SPEED
 		linear_velocity.z = _move_dir.z * WANDER_SPEED
-		$MeshInstance3D.global_rotation.y = atan2(-_move_dir.x, -_move_dir.z)
+		model.global_rotation.y = atan2(-_move_dir.x, -_move_dir.z)
+		_anim(&"walk")
 		wander_distance -= WANDER_SPEED * delta
 		if wander_distance <= 0.0:
 			_stop()
@@ -200,6 +211,8 @@ func _begin_attack() -> void:
 	windup_timer = ATTACK_WINDUP
 	attack_timer = ATTACK_COOLDOWN + ATTACK_WINDUP	# cooldown runs from the swing landing
 	_stop()
+	# Squeeze the whole swing into the windup so it peaks as _land_attack fires.
+	_anim(&"atta", model.get_animation_length(&"atta") / ATTACK_WINDUP, true)
 	Sfx.play_at(self, SOUND_WINDUP)
 
 # Range is rechecked here, so stepping away during the windup is a clean dodge.
@@ -223,6 +236,7 @@ func _on_damaged(_amount: float) -> void:
 	set_deferred("freeze", true)	# deferred: the hit usually arrives mid physics step
 	pain_timer = PAIN_TIME
 	pain_cooldown = PAIN_COOLDOWN
+	model.speed_scale = 0.0	# freeze mid-pose with the body
 	Sfx.play_at(self, SOUND_PAIN)
 
 func _on_died() -> void:

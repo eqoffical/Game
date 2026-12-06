@@ -2,23 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/entities/dog.gd" id="1_dog"]
 [ext_resource type="Script" uid="uid://dpmuru5vfigex" path="res://scripts/entities/HealthComponent.gd" id="2_hc"]
+[ext_resource type="PackedScene" path="res://assets/librequake/models/dog.scn" id="3_model"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dog"]
 radius = 0.3
 height = 1.2
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dog"]
-albedo_color = Color(0.45, 0.08, 0.06, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_dog"]
-material = SubResource("StandardMaterial3D_dog")
-radius = 0.3
-height = 1.2
-
-[sub_resource type="SphereMesh" id="SphereMesh_head"]
-material = SubResource("StandardMaterial3D_dog")
-radius = 0.2
-height = 0.4
 
 [node name="Dog" type="RigidBody3D"]
 script = ExtResource("1_dog")
@@ -27,13 +15,8 @@ script = ExtResource("1_dog")
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.32, 0)
 shape = SubResource("CapsuleShape3D_dog")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.32, 0)
-mesh = SubResource("CapsuleMesh_dog")
-
-[node name="Head" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, -0.55)
-mesh = SubResource("SphereMesh_head")
+[node name="Model" parent="." instance=ExtResource("3_model")]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.515, 0.11)
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_hc")

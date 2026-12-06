@@ -2,14 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b1xyb6evc6wga" path="res://scripts/entities/mob.gd" id="1_8xm3j"]
 [ext_resource type="Script" uid="uid://dpmuru5vfigex" path="res://scripts/entities/HealthComponent.gd" id="2_frfq2"]
+[ext_resource type="PackedScene" path="res://assets/librequake/models/zombie.scn" id="3_model"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2h7tb"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjlym"]
-albedo_color = Color(0, 0.39215687, 0, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_8xm3j"]
-material = SubResource("StandardMaterial3D_jjlym")
 
 [node name="Mob" type="RigidBody3D" unique_id=2086174491]
 script = ExtResource("1_8xm3j")
@@ -18,9 +13,8 @@ script = ExtResource("1_8xm3j")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_2h7tb")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=816271315]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_8xm3j")
+[node name="Model" parent="." instance=ExtResource("3_model")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0.88, 0)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2012184695]
 script = ExtResource("2_frfq2")

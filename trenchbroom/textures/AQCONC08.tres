@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://4awnp5gvky3e"]
+
+[ext_resource type="Texture2D" uid="uid://w2fp63mw551i" path="res://trenchbroom/textures/AQCONC08.png" id="1_jdefk"]
+
+[resource]
+albedo_texture = ExtResource("1_jdefk")
+metallic_specular = 0.0
+texture_filter = 2

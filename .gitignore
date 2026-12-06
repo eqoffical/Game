@@ -3,3 +3,5 @@
 .envrc
 keeping track of everything
 trenchbroom/maps/autosave/
+assets/librequake/id1/*
+!assets/librequake/id1/docs/

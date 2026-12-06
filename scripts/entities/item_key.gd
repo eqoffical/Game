@@ -16,6 +16,7 @@ var _phase := randf() * TAU	# so keys in the same room don't bob in lockstep
 
 
 func _ready() -> void:
+	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_OFF
 	key = int(func_godot_properties.get("key", Keys.Card.RED))
 	if key in Keys.SPRITES:
 		sprite.texture = Keys.SPRITES[key]

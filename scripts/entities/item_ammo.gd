@@ -16,6 +16,7 @@ var _phase := randf() * TAU
 
 
 func _ready() -> void:
+	physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_OFF
 	count = maxi(int(func_godot_properties.get("count", DEFAULT_COUNT)), 1)
 	_rest_y = position.y
 	body_entered.connect(_on_body_entered)

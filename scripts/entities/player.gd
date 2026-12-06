@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var SENSITIVITY = 0.06
+var SENSITIVITY = 0.05
 
 const SPEED := 5.0				# ground wishspeed
 const AIR_CAP := 1.0			# cap on wishspeed used for the air-accel target
@@ -33,6 +33,8 @@ var ammo := START_AMMO
 var _finished := false
 var _trigger_was_down := false
 var noclip_speed := NOCLIP_SPEED_DEFAULT
+var _pitch := 0.0
+var _camera_offset := Vector3.ZERO
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var health_bar: TextureProgressBar = %HealthBar
@@ -49,7 +51,11 @@ func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	hud = Hud.new()
 	add_child(hud)
+	_camera_offset = $PlayerCamera.position
+	$PlayerCamera.top_level = true
+	$PlayerCamera.physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_OFF
 	_move_to_start()
+	reset_physics_interpolation()
 	if health_component:
 		health_component.health_changed.connect(_on_health_changed)
 		health_component.damaged.connect(_on_damaged)
@@ -67,14 +73,16 @@ func _move_to_start() -> void:
 	rotation.y = start.global_rotation.y
 
 func _process(delta: float) -> void:
+	$PlayerCamera.global_transform = Transform3D(
+		Basis.from_euler(Vector3(deg_to_rad(_pitch), rotation.y, 0.0)),
+		get_global_transform_interpolated().origin + _camera_offset)
 	%ViewmodelCamera.global_transform = $PlayerCamera.global_transform	# Copying viewmodel to player camera
 	%Shotgun.rotation.y = 0.0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rotation_degrees.y -= event.relative.x * SENSITIVITY
-		$PlayerCamera.rotation_degrees.x -= event.relative.y * SENSITIVITY
-		$PlayerCamera.rotation_degrees.x = clamp($PlayerCamera.rotation_degrees.x, -90.0, 90.0)
+		_pitch = clampf(_pitch - event.relative.y * SENSITIVITY, -90.0, 90.0)
 	elif Cheats.noclip and event is InputEventMouseButton and event.pressed \
 			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		var step := NOCLIP_SPEED_STEP if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / NOCLIP_SPEED_STEP
@@ -99,6 +107,7 @@ func _apply_visibility_cheats() -> void:
 	%Shotgun.visible = not Cheats.hide_gun
 	health_bar.visible = not Cheats.hide_ui
 	ammo_bar.visible = not Cheats.hide_ui
+	hud.visible = not Cheats.hide_ui
 
 func _physics_process(delta: float) -> void:
 	var input_direction_2D = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")

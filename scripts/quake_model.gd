@@ -48,6 +48,9 @@ var _blend := 1.0
 
 func _ready() -> void:
 	_apply_skin()
+	var mesh := get_node_or_null(^"Mesh") as MeshInstance3D
+	if mesh and spin:
+		mesh.physics_interpolation_mode = PHYSICS_INTERPOLATION_MODE_OFF
 
 
 ## Starts an animation. Calling it again with the animation that is already

@@ -10,6 +10,9 @@ const GROUND_FRICTION := 6.0	# sv_friction
 const STOP_SPEED := 1.5			# sv_stopspeed
 const JUMP_VELOCITY := 4
 const GRAVITY := 10.0
+const NOCLIP_SPEED_DEFAULT := 6.0
+const NOCLIP_SPEED_STEP := 1.25
+const NOCLIP_SMOOTHING := 6.0
 
 const SOUND_HURT := preload("res://assets/freedoom-0.13.0/sounds/DSSKLDTH.wav")
 const SOUND_SHOOT := preload("res://assets/freedoom-0.13.0/sounds/DSPISTOL.wav")
@@ -29,6 +32,7 @@ var keys: int = Keys.Card.NONE	# bitmask of keycards picked up, read by door.gd
 var ammo := START_AMMO
 var _finished := false
 var _trigger_was_down := false
+var noclip_speed := NOCLIP_SPEED_DEFAULT
 
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var health_bar: TextureProgressBar = %HealthBar
@@ -52,6 +56,7 @@ func _ready():
 		health_component.died.connect(_on_died)
 		_on_health_changed(health_component.current_hp, health_component.max_hp)
 	_update_ammo_bar()
+	_apply_visibility_cheats()
 
 # info_player_start from the map, if Vitaliy placed one; otherwise stay where the scene put us.
 func _move_to_start() -> void:
@@ -70,25 +75,53 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotation_degrees.y -= event.relative.x * SENSITIVITY
 		$PlayerCamera.rotation_degrees.x -= event.relative.y * SENSITIVITY
 		$PlayerCamera.rotation_degrees.x = clamp($PlayerCamera.rotation_degrees.x, -90.0, 90.0)
+	elif Cheats.noclip and event is InputEventMouseButton and event.pressed \
+			and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		var step := NOCLIP_SPEED_STEP if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / NOCLIP_SPEED_STEP
+		noclip_speed *= step
+		show_message("noclip speed %.2f" % noclip_speed)
+	elif event is InputEventKey and event.pressed and not event.echo:
+		match event.physical_keycode:
+			KEY_F9:
+				Cheats.notarget = not Cheats.notarget
+				show_message("notarget %s" % ("ON" if Cheats.notarget else "OFF"))
+			KEY_F10:
+				Cheats.noclip = not Cheats.noclip
+				show_message("noclip %s" % ("ON" if Cheats.noclip else "OFF"))
+			KEY_F11:
+				Cheats.hide_gun = not Cheats.hide_gun
+				_apply_visibility_cheats()
+			KEY_F12:
+				Cheats.hide_ui = not Cheats.hide_ui
+				_apply_visibility_cheats()
+
+func _apply_visibility_cheats() -> void:
+	%Shotgun.visible = not Cheats.hide_gun
+	health_bar.visible = not Cheats.hide_ui
+	ammo_bar.visible = not Cheats.hide_ui
 
 func _physics_process(delta: float) -> void:
 	var input_direction_2D = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var input_direction_3D = Vector3(input_direction_2D.x, 0.0, input_direction_2D.y)
-	var raw_wishdir: Vector3 = transform.basis * input_direction_3D	# not normalized
-	var wishspeed: float = raw_wishdir.length() * SPEED
-	var wishdir: Vector3 = raw_wishdir.normalized()
-	
-	if is_on_floor():
-		_apply_friction(delta)
-		_accelerate(wishdir, wishspeed, GROUND_ACCEL, delta)
-		if Input.is_action_just_pressed("jump"):
-			velocity.y = JUMP_VELOCITY
+
+	if Cheats.noclip:
+		_noclip_move(input_direction_3D, delta)
 	else:
-		_air_accelerate(wishdir, wishspeed, AIR_ACCEL, delta)
-	
-	velocity.y -= GRAVITY * delta
-	move_and_slide()
-	
+		var raw_wishdir: Vector3 = transform.basis * input_direction_3D	# not normalized
+		var wishspeed: float = raw_wishdir.length() * SPEED
+		var wishdir: Vector3 = raw_wishdir.normalized()
+
+		if is_on_floor():
+			_apply_friction(delta)
+			_accelerate(wishdir, wishspeed, GROUND_ACCEL, delta)
+			if Input.is_action_just_pressed("jump"):
+				velocity.y = JUMP_VELOCITY
+		else:
+			_air_accelerate(wishdir, wishspeed, AIR_ACCEL, delta)
+
+		velocity.y -= GRAVITY * delta
+		move_and_slide()
+
 	# Edge tracked by hand: a pull is the trigger going down, so holding it through
 	# the last round doesn't start the warning; every new click while empty does.
 	var trigger := Input.is_action_pressed("attack1")
@@ -100,6 +133,16 @@ func _physics_process(delta: float) -> void:
 	elif pulled:
 		Sfx.play_flat(self, SOUND_EMPTY)
 		show_message("Not enough ammo")
+
+func _noclip_move(input_direction_3D: Vector3, delta: float) -> void:
+	var wish: Vector3 = $PlayerCamera.global_basis * input_direction_3D
+	if Input.is_physical_key_pressed(KEY_SPACE):
+		wish += Vector3.UP
+	if Input.is_physical_key_pressed(KEY_SHIFT):
+		wish += Vector3.DOWN
+	var target := wish.limit_length(1.0) * noclip_speed
+	velocity = velocity.lerp(target, 1.0 - exp(-NOCLIP_SMOOTHING * delta))
+	global_position += velocity * delta
 
 # SV_UserFriction, ground horizontal speed
 func _apply_friction(delta: float) -> void:

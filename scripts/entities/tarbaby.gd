@@ -363,6 +363,8 @@ func _has_player() -> bool:
 
 
 func _can_see_player() -> bool:
+	if Cheats.notarget:
+		return false
 	if global_position.distance_to(player.global_position) > SIGHT_RANGE:
 		return false
 	var from := global_position + Vector3.UP * 0.5
